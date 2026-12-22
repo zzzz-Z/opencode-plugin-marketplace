@@ -35,6 +35,14 @@ In the search field, use `↑` and `↓` to select a result. Press `⌘ Enter` o
 
 ## Install, update, and remove plugins
 
+For example, search for `WorkBuddy`, verify the full package name `@magpie-community/opencode-workbuddy-auth`, then click **安装** (Install) and confirm. Alternatively, click **复制安装命令** (Copy install command) in the details view and run this command in a local terminal:
+
+```sh
+opencode plugin add @magpie-community/opencode-workbuddy-auth
+```
+
+This adds the third-party WorkBuddy authentication plugin to your global configuration. Use only one method. To install the marketplace itself, see the [installation guide](../../README.en.md#install).
+
 - **安装 (Install):** The marketplace checks `latest` on npm first. Verify the full name, publisher, version, and license before confirming. It runs `opencode plugin add` by package name. Your local CLI and registry determine the installed version. For version pinning, see [OpenCode plugin management](https://opencode.ai/docs/plugins#manage).
 - **更新 (Update):** Choose **已安装 → 刷新状态** (Installed → Refresh status) to reload available updates and runtime status. Use **可更新** (Updates available) or **失败** (Failed) to filter. A bulk update includes **all eligible packages**, even those hidden by filters. Review the list before confirming. Updates run one at a time. Pinned versions have no update button.
 - **卸载 (Remove):** Open an installed plugin’s details and confirm removal from the global configuration. Manage project configuration and local plugin directories separately.

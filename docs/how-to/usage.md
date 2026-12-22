@@ -35,6 +35,14 @@ tags: [desktop, plugins]
 
 ## 安装、更新和卸载
 
+以第三方 WorkBuddy 认证插件为例：在市场搜索 `WorkBuddy`，核对完整包名 `@magpie-community/opencode-workbuddy-auth`，点击「安装」并确认。也可以在详情页点击「复制安装命令」，在本机终端执行：
+
+```sh
+opencode plugin add @magpie-community/opencode-workbuddy-auth
+```
+
+这条命令会将 WorkBuddy 认证插件加入全局配置。两种方式任选一种。安装市场本身请看[安装说明](../../README.md#下载与安装)。
+
 - **安装**：先查询 npm 的 `latest` 元数据。核对完整包名、发布者、最新版本和许可，确认来源可信后继续。插件按包名调用 `opencode plugin add`，实际安装版本由本机 CLI 和 registry 配置决定。需要锁定版本时请参阅 [OpenCode 插件管理](https://opencode.ai/docs/plugins#manage)。
 - **更新**：「已安装 → 刷新状态」重新读取宿主已知的更新和运行状态。选择「可更新」或「失败」定位问题。批量更新针对全部可更新包，包含被筛选隐藏的包；确认框会列出目标，随后逐个执行。精确锁定的版本不提供更新按钮。
 - **卸载**：打开已安装插件的详情，确认后从本机全局配置移除对应目标。项目配置和本地插件目录需自行管理。

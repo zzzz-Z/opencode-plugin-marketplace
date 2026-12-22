@@ -1,0 +1,25 @@
+#:schema ./node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "marketplace"
+name = "插件市场"
+version = "1.7.0"
+contract = "1.22"
+entry = "src/init.ts"
+description = "发现第三方插件，管理已安装的版本与收藏"
+capabilities = ["network", "process"]
+
+[[stores]]
+name = "search-cache"
+
+[[stores]]
+name = "installed-cache"
+
+[[stores]]
+name = "favorites"
+
+[[stores]]
+name = "notes"
+
+# 全量插件目录元信息（存放在宿主 SQLite 的 state 表）。
+# 目录本体按 100 条一块拆到动态命名的 catalog-0、catalog-1…，宿主允许未声明的 Store 名。
+[[stores]]
+name = "catalog-meta"

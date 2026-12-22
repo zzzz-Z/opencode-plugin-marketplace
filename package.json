@@ -1,0 +1,55 @@
+{
+  "name": "opencode-plugin-marketplace",
+  "version": "1.7.0",
+  "description": "OpenCode Desktop 第三方插件市场：离线搜索、收藏与备注、npm 目录同步和本机插件管理",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zzzz-Z/opencode-plugin-marketplace.git"
+  },
+  "homepage": "https://github.com/zzzz-Z/opencode-plugin-marketplace#readme",
+  "bugs": "https://github.com/zzzz-Z/opencode-plugin-marketplace/issues",
+  "type": "module",
+  "exports": {
+    "./gui-experimental": "./plugin.toml"
+  },
+  "files": [
+    "plugin.toml",
+    "src/init.ts",
+    "src/types.ts",
+    "src/constants.ts",
+    "src/catalog.ts",
+    "src/registry.ts",
+    "src/presentation.ts",
+    "src/data/seed.ts",
+    "src/data/descriptions.ts",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "docs/assets/marketplace.png",
+    "docs/how-to/usage.md",
+    "docs/how-to/usage.en.md",
+    "CHANGELOG.md",
+    "CHANGELOG.en.md",
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.en.md",
+    "SECURITY.md",
+    "SECURITY.en.md"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-gui",
+    "marketplace"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "package": "npm run check && python3 scripts/package.py"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.6.4",
+    "typescript": "5.9.3"
+  }
+}

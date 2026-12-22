@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.png binary
+src/data/seed.ts linguist-generated=true

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+*.log
+*.tsbuildinfo
+*.bak
+*.tmp
+.DS_Store
+.dsh/
+.env*
+.idea/
+.vscode/
+__pycache__/

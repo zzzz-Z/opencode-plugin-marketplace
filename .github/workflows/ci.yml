@@ -1,0 +1,30 @@
+name: Check plugin
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run package
+      - run: npm pack --dry-run --ignore-scripts
+      - name: Verify release archive
+        working-directory: dist
+        run: |
+          sha256sum --check marketplace.zip.sha256
+          unzip -t marketplace.zip
+          unzip -q marketplace.zip -d unpacked
+          diff -r ../src unpacked/marketplace/src
+          cmp ../plugin.toml unpacked/marketplace/plugin.toml
